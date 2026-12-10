@@ -117,6 +117,39 @@
   ],
   "projects": [
     {
+      "name": "Inference Engine with Speculative Decoding",
+      "description": "A from-scratch LLM inference engine serving the Qwen3-0.6B dense model on a single consumer GPU (RTX 4060, 8 GB), featuring KV caching, continuous batching, and speculative decoding, with stage-by-stage latency and throughput benchmarking.",
+      "tags": [
+        "Python",
+        "LLM Inference",
+        "KV Cache",
+        "Continuous Batching",
+        "Speculative Decoding",
+        "Qwen3",
+        "CUDA",
+        "Benchmarking"
+      ],
+      "github": "",
+      "live": "",
+      "featured": true,
+      "detail": {
+        "overview": "A personal deep-dive project to understand LLM serving internals by building an inference engine from the ground up, rather than relying on frameworks like vLLM. The engine serves the Qwen3-0.6B dense model on an RTX 4060 (8 GB), with speculative decoding implemented in a separate repository.",
+        "problem": "Production inference frameworks hide the mechanics that determine serving performance (memory management for attention state, request scheduling, and decode-time latency), making it hard to reason about why a given optimization helps or how much it actually contributes on constrained hardware.",
+        "solution": "Implemented the core serving optimizations incrementally on top of a baseline engine: a KV cache to avoid recomputing attention over prior tokens, continuous batching to admit and retire requests at the iteration level instead of waiting for a full batch, and speculative decoding where a draft model proposes tokens that the target model verifies in a single forward pass. Each stage was benchmarked in isolation so its contribution could be measured independently.",
+        "features": [
+          "Inference engine built from scratch serving Qwen3-0.6B on an 8 GB RTX 4060",
+          "KV cache to reuse attention keys and values across decode steps",
+          "Continuous batching for iteration-level request scheduling",
+          "Speculative decoding with draft-token proposal and target-model verification (separate repo)",
+          "Benchmark suite measuring TTFT, ITL, TPOT, end-to-end latency, and throughput (tokens/s)",
+          "Per-stage measurements to quantify the gain from each optimization"
+        ],
+        "challenges": "Fitting the model, KV cache, and batched requests within 8 GB of VRAM, managing per-request cache state as requests join and leave a running batch, and tuning speculative decoding so the draft acceptance rate is high enough for the verification overhead to pay off.",
+        "outcome": "A working inference engine achieving X× decode speedup at Y% draft acceptance rate with speculative decoding, along with a benchmark record showing how TTFT, ITL, TPOT, latency, and throughput changed at each optimization stage.",
+        "images": []
+      }
+    },
+    {
       "name": "MiniRAG – Experimental RAG Chat Playground",
       "description": "An experimental retrieval-augmented generation (RAG) chat playground built as a monorepo, combining a FastAPI + LangGraph backend, a Celery-based ingestion pipeline, and a React/Tauri desktop-capable frontend.",
       "tags": [
